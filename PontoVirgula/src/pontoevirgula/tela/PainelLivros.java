@@ -78,6 +78,7 @@ public class PainelLivros extends javax.swing.JPanel {
         btnNovoLivro.setBorderPainted(false);
         btnNovoLivro.setIconTextGap(12);
         btnNovoLivro.setPreferredSize(new java.awt.Dimension(160, 40));
+        btnNovoLivro.addActionListener(this::btnNovoLivroActionPerformed);
 
         tblLivros.setBackground(new java.awt.Color(248, 241, 234));
         tblLivros.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -218,6 +219,11 @@ public class PainelLivros extends javax.swing.JPanel {
         
         atualizarTabela(encontrado);
     }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnNovoLivroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoLivroActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_btnNovoLivroActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

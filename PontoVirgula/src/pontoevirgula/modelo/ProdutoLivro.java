@@ -2,6 +2,7 @@ package pontoevirgula.modelo;
 
 public class ProdutoLivro extends Produto {
     private String isbn;
+    private String sinopse;
     private String genero;
     private String autor;
     private int quantidadeEstoque;
@@ -10,9 +11,10 @@ public class ProdutoLivro extends Produto {
     private String idioma;
     private boolean status;
     
-    public ProdutoLivro(String codigo, String nome, double preco, int quantidadeEstoque, String isbn, String genero, String autor, String editora, int edicao, String idioma, boolean status) {
+    public ProdutoLivro(String codigo, String nome, double preco, int quantidadeEstoque, String isbn, String sinopse, String genero, String autor, String editora, int edicao, String idioma, boolean status) {
         super(codigo, nome, preco);
         this.isbn = isbn;
+        this.sinopse = sinopse;
         this.genero = genero;
         this.autor = autor;
         this.quantidadeEstoque = quantidadeEstoque;
@@ -28,6 +30,14 @@ public class ProdutoLivro extends Produto {
     
     public String getISBN() {
         return isbn;
+    }
+    
+    public void setSinopse(String sinopse) {
+        this.sinopse = sinopse;
+    }
+    
+    public String getSinopse() {
+        return sinopse;
     }
     
     public void setGenero(String genero) {
