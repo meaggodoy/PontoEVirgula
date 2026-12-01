@@ -13,10 +13,10 @@ public class GerenciadorProdutos {
     }
     
     public boolean adicionarProduto(Produto produto) {
-        if (!buscarPorCodigo(produto.getCodigo()).isEmpty()) {
+        if (codigoExiste(produto.getCodigo())) {
             return false;
         }
-        
+
         produtos.add(produto);
         return true;
     }
@@ -73,5 +73,15 @@ public class GerenciadorProdutos {
         .thenComparingInt(p -> Integer.parseInt(p.getCodigo().replaceAll("\\D+", ""))));
         
         return lista;
+    }
+    
+    public boolean codigoExiste(String codigo) {
+        for (Produto produto : produtos) {
+            if (produto.getCodigo().equalsIgnoreCase(codigo)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

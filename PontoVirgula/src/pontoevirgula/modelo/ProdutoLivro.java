@@ -85,7 +85,7 @@ public class ProdutoLivro extends Produto {
             throw new IllegalArgumentException("A quantidade para lançamento em estoque não pode ser negativa!");
         }
         
-        setQuantidadeEstoque(quantidadeEstoque);
+        this.quantidadeEstoque = quantidadeEstoque;
     }
     
     public int getQuantidadeEstoque() {

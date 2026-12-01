@@ -9,12 +9,25 @@ public class PainelCadastroLivros extends javax.swing.JPanel {
 
     private final GerenciadorProdutos gerenciador;
     private final PainelLivros painelLivros;
+    private final ProdutoLivro livroEdicao;
     
     public PainelCadastroLivros(GerenciadorProdutos gerenciador, PainelLivros painelLivros) {
+        this(gerenciador, painelLivros, null);
+    }   
+    
+    public PainelCadastroLivros(GerenciadorProdutos gerenciador, PainelLivros painelLivros, ProdutoLivro livroEdicao) {
         initComponents();
+        
         this.gerenciador = gerenciador;
         this.painelLivros = painelLivros;
-        limparCampos();
+        this.livroEdicao = livroEdicao;
+        
+        if (livroEdicao == null) {
+            limparCampos();
+        } else {
+            preencherCampos();
+        }
+        
     }
     
     @SuppressWarnings("unchecked")
@@ -373,10 +386,38 @@ public class PainelCadastroLivros extends javax.swing.JPanel {
         txtSinopse.setText("");
         checkStatus.setSelected(true);
     }
+    
+    private void preencherCampos() {
+        txtCodigo.setText(livroEdicao.getCodigo());
+        txtTitulo.setText(livroEdicao.getNome());
+        txtAutor.setText(livroEdicao.getAutor());
+        txtEditora.setText(livroEdicao.getEditora());
+        txtEdicao.setText(String.valueOf(livroEdicao.getEdicao()));
+        txtIdioma.setText(livroEdicao.getIdioma());
+        txtISBN.setText(livroEdicao.getISBN());
+        txtGenero.setText(livroEdicao.getGenero());
+        txtSinopse.setText(livroEdicao.getSinopse());
+        
+        txtPreco.setText(String.valueOf(livroEdicao.getPreco()));
+        
+        txtQuantidadeEstoque.setText(String.valueOf(livroEdicao.getQuantidadeEstoque()));
+        
+        checkStatus.setSelected(livroEdicao.getStatus());
+
+        txtCodigo.setEditable(false);
+        jLabel1.setText("Editar Livro");
+        jLabel2.setText("Atualize as informações do livro.");
+        btnSalvar.setText("Salvar alterações");
+        btnLimpar.setText("Restaurar");
+    }
         
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
         // TODO add your handling code here:
-        limparCampos();
+        if (livroEdicao == null) {
+            limparCampos();
+        } else {
+            preencherCampos();
+        }
     }//GEN-LAST:event_btnLimparActionPerformed
 
     private boolean validarCadastro(double preco, int quantidadeEstoque, int edicao) {
@@ -434,29 +475,50 @@ public class PainelCadastroLivros extends javax.swing.JPanel {
             return;
         }
 
-        // Instanciação do livro
-        ProdutoLivro livro = new ProdutoLivro(
-                codigo,
-                titulo,
-                preco,
-                quantidadeEstoque,
-                isbn,
-                sinopse,
-                genero,
-                autor,
-                editora,
-                edicao,
-                idioma,
-                status
-        );
+        if (livroEdicao == null) {
+            // Instanciação do livro
+            ProdutoLivro livro = new ProdutoLivro(
+                    codigo,
+                    titulo,
+                    preco,
+                    quantidadeEstoque,
+                    isbn,
+                    sinopse,
+                    genero,
+                    autor,
+                    editora,
+                    edicao,
+                    idioma,
+                    status
+            );
 
-        // Cadastro do livro
-        gerenciador.adicionarProduto(livro);
-        JOptionPane.showMessageDialog(this, "Livro cadastrado com sucesso!");
+            // Cadastro do livro
+            if (!gerenciador.adicionarProduto(livro)) {
+                JOptionPane.showMessageDialog(this, "Já existe um produto cadastrado com esse código!");
 
-        painelLivros.voltarListagem();
+                txtCodigo.requestFocusInWindow();
+                return;
+            }
+            
+            JOptionPane.showMessageDialog(this, "Livro cadastrado com sucesso!");
+        } else {
+            // Modo edição
+            livroEdicao.setNome(titulo);
+            livroEdicao.setPreco(preco);
+            livroEdicao.setQuantidadeEstoque(quantidadeEstoque);
+            livroEdicao.setISBN(isbn);
+            livroEdicao.setSinopse(sinopse);
+            livroEdicao.setGenero(genero);
+            livroEdicao.setAutor(autor);
+            livroEdicao.setEditora(editora);
+            livroEdicao.setEdicao(edicao);
+            livroEdicao.setIdioma(idioma);
+            livroEdicao.setStatus(status);
+
+            JOptionPane.showMessageDialog(this, "Livro atualizado com sucesso!");
+        }
         
-        limparCampos();
+        painelLivros.voltarListagem();
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed

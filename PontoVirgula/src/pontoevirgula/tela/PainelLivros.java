@@ -10,16 +10,21 @@ import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.util.Comparator;
+import javax.swing.JOptionPane;
 
 public class PainelLivros extends javax.swing.JPanel {
     
     private final GerenciadorProdutos gerenciador;
 
-    public PainelLivros() {
+    public PainelLivros(GerenciadorProdutos gerenciador) {
         initComponents();
         
-        gerenciador = new GerenciadorProdutos();
-        atualizarTabela(gerenciador.listarTodos());
+        this.gerenciador = gerenciador;
+        
+        cmbStatus.addActionListener(e -> buscarLivros());
+        cmbOrdenar.addActionListener(e -> buscarLivros());
+        
+        buscarLivros();
     }
     
     public void voltarListagem() {
@@ -47,6 +52,8 @@ public class PainelLivros extends javax.swing.JPanel {
         tblLivrosScroll = new javax.swing.JScrollPane();
         tblLivros = new javax.swing.JTable();
         btnBuscar = new javax.swing.JButton();
+        btnAtivar = new javax.swing.JButton();
+        btnEditar = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(1000, 700));
 
@@ -66,7 +73,7 @@ public class PainelLivros extends javax.swing.JPanel {
         campoBuscaLivro.setBackground(new java.awt.Color(255, 249, 245));
         campoBuscaLivro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         campoBuscaLivro.setForeground(new java.awt.Color(80, 59, 61));
-        campoBuscaLivro.setText("Buscar por título, autor ou código..");
+        campoBuscaLivro.setToolTipText("Buscar por título, autor ou código..");
         campoBuscaLivro.setMinimumSize(new java.awt.Dimension(120, 40));
         campoBuscaLivro.setPreferredSize(new java.awt.Dimension(410, 40));
 
@@ -108,6 +115,7 @@ public class PainelLivros extends javax.swing.JPanel {
             }
         ));
         tblLivros.setGridColor(new java.awt.Color(179, 138, 104));
+        tblLivros.setPreferredSize(new java.awt.Dimension(300, 80));
         tblLivrosScroll.setViewportView(tblLivros);
 
         btnBuscar.setBackground(new java.awt.Color(183, 123, 123));
@@ -118,6 +126,24 @@ public class PainelLivros extends javax.swing.JPanel {
         btnBuscar.setIconTextGap(12);
         btnBuscar.setPreferredSize(new java.awt.Dimension(160, 40));
         btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+
+        btnAtivar.setBackground(new java.awt.Color(132, 123, 123));
+        btnAtivar.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        btnAtivar.setForeground(new java.awt.Color(248, 241, 234));
+        btnAtivar.setText("Ativar/Inativar livro");
+        btnAtivar.setBorderPainted(false);
+        btnAtivar.setIconTextGap(12);
+        btnAtivar.setPreferredSize(new java.awt.Dimension(160, 40));
+        btnAtivar.addActionListener(this::btnAtivarActionPerformed);
+
+        btnEditar.setBackground(new java.awt.Color(183, 123, 123));
+        btnEditar.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        btnEditar.setForeground(new java.awt.Color(248, 241, 234));
+        btnEditar.setText("Editar livro");
+        btnEditar.setBorderPainted(false);
+        btnEditar.setIconTextGap(12);
+        btnEditar.setPreferredSize(new java.awt.Dimension(160, 40));
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
 
         javax.swing.GroupLayout pnlLivrosLayout = new javax.swing.GroupLayout(pnlLivros);
         pnlLivros.setLayout(pnlLivrosLayout);
@@ -131,6 +157,11 @@ public class PainelLivros extends javax.swing.JPanel {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLivrosLayout.createSequentialGroup()
                         .addGroup(pnlLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(pnlLivrosLayout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(btnAtivar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(tblLivrosScroll, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlLivrosLayout.createSequentialGroup()
                                 .addComponent(jLabel1)
@@ -164,8 +195,12 @@ public class PainelLivros extends javax.swing.JPanel {
                             .addComponent(cmbOrdenar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(37, 37, 37)
-                .addComponent(tblLivrosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addComponent(tblLivrosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50)
+                .addGroup(pnlLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAtivar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -272,9 +307,70 @@ public class PainelLivros extends javax.swing.JPanel {
         this.repaint();
     }//GEN-LAST:event_btnNovoLivroActionPerformed
 
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        // TODO add your handling code here:
+        ProdutoLivro livro = obterLivroSelecionado();
+        
+        if (livro == null) {
+            return;
+        }
+        
+        PainelCadastroLivros cadastro = new PainelCadastroLivros(gerenciador, this, livro);
+        
+        this.removeAll();
+        this.setLayout(new BorderLayout());
+        this.add(cadastro, BorderLayout.CENTER);
+        
+        this.revalidate();
+        this.repaint();
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnAtivarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtivarActionPerformed
+        // TODO add your handling code here:
+        ProdutoLivro livro = obterLivroSelecionado();
+        
+        if (livro == null) {
+            return;
+        }
+        
+        String acao = livro.getStatus() ? "inativar" : "ativar";
+
+        int resposta = JOptionPane.showConfirmDialog(
+                this,
+                "Deseja " + acao + " o livro " + livro.getNome() + "?",
+                "Alteração de status",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (resposta == JOptionPane.YES_OPTION) {
+            livro.setStatus(!livro.getStatus());
+            buscarLivros();
+        }
+    }//GEN-LAST:event_btnAtivarActionPerformed
+
+    private ProdutoLivro obterLivroSelecionado() {
+        int linha = tblLivros.getSelectedRow();
+        
+        if (linha == -1) {
+            JOptionPane.showMessageDialog(this, "Selecione um livro");
+            return null;
+        }
+        
+        String codigo = (String) tblLivros.getValueAt(linha, 0);
+        
+        for (Produto produto : gerenciador.buscarPorCodigo(codigo)) {
+            if (produto instanceof ProdutoLivro livro && livro.getCodigo().equals(codigo)) {
+                return livro;
+            }
+        }
+        
+        return null;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAtivar;
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnNovoLivro;
     private javax.swing.JTextField campoBuscaLivro;
     private javax.swing.JComboBox<String> cmbOrdenar;

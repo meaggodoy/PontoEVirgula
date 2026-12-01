@@ -1,11 +1,14 @@
 package pontoevirgula.tela;
 
+import pontoevirgula.modelo.GerenciadorProdutos;
+
 import java.awt.CardLayout;
 import java.awt.Color;
 import javax.swing.JButton;
 
 public class TelaPrincipal extends javax.swing.JFrame {
     private CardLayout layout;
+    private final GerenciadorProdutos gerenciador = new GerenciadorProdutos();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
 
@@ -16,7 +19,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         pnlConteudo.setLayout(layout);
         
         pnlConteudo.add(new PainelInicio(), "inicio");
-        pnlConteudo.add(new PainelLivros(), "livros");
+        pnlConteudo.add(new PainelLivros(gerenciador), "livros");
         
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
