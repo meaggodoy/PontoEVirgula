@@ -8,6 +8,8 @@ import pontoevirgula.modelo.ProdutoLivro;
 //importação de bibliotecas de funcionalidades java
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
+import java.util.Comparator;
 
 public class PainelLivros extends javax.swing.JPanel {
     
@@ -18,6 +20,17 @@ public class PainelLivros extends javax.swing.JPanel {
         
         gerenciador = new GerenciadorProdutos();
         atualizarTabela(gerenciador.listarTodos());
+    }
+    
+    public void voltarListagem() {
+        this.removeAll();
+        this.setLayout(new BorderLayout());
+        this.add(pnlLivros, BorderLayout.CENTER);
+
+        atualizarTabela(gerenciador.listarTodos());
+
+        this.revalidate();
+        this.repaint();
     }
 
     @SuppressWarnings("unchecked")
@@ -195,34 +208,68 @@ public class PainelLivros extends javax.swing.JPanel {
             }
         }
     }
-    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-        // TODO add your handling code here:
-        String busca = campoBuscaLivro.getText().trim();
-        
-        if (busca.isEmpty()) {
-            atualizarTabela(gerenciador.listarTodos());
-            return;
+    
+    private void ordenarLivros(ArrayList<Produto> livros, String ordenar) {
+        switch (ordenar) {
+            case "Código":
+                livros.sort(Comparator.comparing(Produto::getCodigo, String.CASE_INSENSITIVE_ORDER));
+                break;
+            case "Título":
+                livros.sort(Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER));
+                break;
+            case "Autor":
+                livros.sort(Comparator.comparing(produto -> ((ProdutoLivro) produto).getAutor(), String.CASE_INSENSITIVE_ORDER));
+                break;
+            default:
+                break;
         }
-        
-        ArrayList<Produto> encontrado = gerenciador.buscarPorCodigo(busca);
-        ArrayList<Produto> porNome = gerenciador.buscarPorNome(busca);
-        
-        for (Produto produto : porNome) {
-            if (!encontrado.contains(produto)) {
-                encontrado.add(produto);
+    }
+    
+    private ArrayList<Produto> filtrarLivros(String busca, String status) {
+        ArrayList<Produto> encontrados = new ArrayList<>();
+        busca = busca.toLowerCase();
+
+        for (Produto produto : gerenciador.listarTodos()) {
+            if (produto instanceof ProdutoLivro livro) {
+
+                boolean correspondeBusca =  livro.getCodigo().toLowerCase().contains(busca) || livro.getNome().toLowerCase().contains(busca) || livro.getAutor().toLowerCase().contains(busca);
+                boolean correspondeStatus = status.equals("Todos os Status") || (status.equals("Ativo") && livro.getStatus()) || (status.equals("Inativo") && !livro.getStatus());
+
+                if (correspondeBusca && correspondeStatus) {
+                    encontrados.add(livro);
+                }
             }
         }
-        
-        if (encontrado.isEmpty()) {
-            encontrado = gerenciador.buscarPorNome(busca);
-        }
-        
-        atualizarTabela(encontrado);
+
+        return encontrados;
+    }
+    
+    private void buscarLivros() {
+        String busca = campoBuscaLivro.getText().trim();
+        String status = (String) cmbStatus.getSelectedItem();
+        String ordenar = (String) cmbOrdenar.getSelectedItem();
+
+        ArrayList<Produto> encontrados = filtrarLivros(busca, status);
+
+        ordenarLivros(encontrados, ordenar);
+
+        atualizarTabela(encontrados);
+    }
+    
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        buscarLivros();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnNovoLivroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoLivroActionPerformed
         // TODO add your handling code here:
-        
+        PainelCadastroLivros cadastro = new PainelCadastroLivros(gerenciador, this);
+
+        this.removeAll();
+        this.setLayout(new BorderLayout());
+        this.add(cadastro, BorderLayout.CENTER);
+
+        this.revalidate();
+        this.repaint();
     }//GEN-LAST:event_btnNovoLivroActionPerformed
 
 

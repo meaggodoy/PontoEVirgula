@@ -64,11 +64,11 @@ public class ProdutoLivro extends Produto {
         return editora;
     }
     
-    public void setEdicao(Integer edicao) {
+    public void setEdicao(int edicao) {
         this.edicao = edicao;
     }
-    
-    public Integer getEdicao() {
+
+    public int getEdicao() {
         return edicao;
     }
     
@@ -85,7 +85,7 @@ public class ProdutoLivro extends Produto {
             throw new IllegalArgumentException("A quantidade para lançamento em estoque não pode ser negativa!");
         }
         
-        this.quantidadeEstoque = quantidadeEstoque;
+        setQuantidadeEstoque(quantidadeEstoque);
     }
     
     public int getQuantidadeEstoque() {
