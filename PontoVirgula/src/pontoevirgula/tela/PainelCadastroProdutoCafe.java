@@ -1,5 +1,6 @@
 package pontoevirgula.tela;
 
+import javax.swing.JOptionPane;
 import pontoevirgula.modelo.GerenciadorProdutos;
 import pontoevirgula.modelo.ProdutoCafeteria;
 
@@ -26,6 +27,44 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
             preencherCampos();
         }
     }
+    
+    private void limparCampos() {
+        txtCodigo.setText("");
+        txtNomeProduto.setText("");
+        txtCategoria.setText("");
+        txtSubCategoria.setText("");
+        txtPreco.setText("");
+    }
+    
+    private void preencherCampos() {
+        txtCodigo.setText(cafeEdicao.getCodigo());
+        txtNomeProduto.setText(cafeEdicao.getNome());
+        txtCategoria.setText(cafeEdicao.getCategoria());
+        txtSubCategoria.setText(cafeEdicao.getSubCategoria());
+        
+        txtPreco.setText(String.valueOf(cafeEdicao.getPreco()));
+        
+        txtCodigo.setEditable(false);
+        jLabel1.setText("Editar Produto da Cafeteria");
+        jLabel2.setText("Atualize as informações do produto.");
+        btnSalvar.setText("Salvar alterações");
+        btnLimpar.setText("Restaurar");
+    }
+    
+    private boolean validarCadastro(double preco) {
+
+        if (txtCodigo.getText().trim().isEmpty() || txtNomeProduto.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Preencha os campos obrigatórios!");
+            return false;
+        }
+
+        if (!Double.isFinite(preco) || preco <= 0) {
+            JOptionPane.showMessageDialog(this, "O preço deve ser um valor positivo e válido!");
+            return false;
+        }
+
+        return true;
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -37,11 +76,11 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         txtCodigo = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        txtTitulo = new javax.swing.JTextField();
+        txtNomeProduto = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        txtEditora = new javax.swing.JTextField();
+        txtCategoria = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        txtEdicao = new javax.swing.JTextField();
+        txtSubCategoria = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         txtPreco = new javax.swing.JTextField();
         btnLimpar = new javax.swing.JButton();
@@ -73,29 +112,29 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
         jLabel4.setForeground(new java.awt.Color(80, 59, 61));
         jLabel4.setText("Nome do Produto");
 
-        txtTitulo.setBackground(new java.awt.Color(255, 249, 245));
-        txtTitulo.setForeground(new java.awt.Color(80, 59, 61));
-        txtTitulo.setToolTipText("Ex.: Dom Casmurro");
-        txtTitulo.setPreferredSize(new java.awt.Dimension(400, 40));
-        txtTitulo.setRequestFocusEnabled(false);
+        txtNomeProduto.setBackground(new java.awt.Color(255, 249, 245));
+        txtNomeProduto.setForeground(new java.awt.Color(80, 59, 61));
+        txtNomeProduto.setToolTipText("Ex.: Dom Casmurro");
+        txtNomeProduto.setPreferredSize(new java.awt.Dimension(400, 40));
+        txtNomeProduto.setRequestFocusEnabled(false);
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(80, 59, 61));
         jLabel6.setText("Categoria");
 
-        txtEditora.setBackground(new java.awt.Color(255, 249, 245));
-        txtEditora.setForeground(new java.awt.Color(80, 59, 61));
-        txtEditora.setToolTipText("Ex.: Arqueiro");
-        txtEditora.setPreferredSize(new java.awt.Dimension(250, 40));
+        txtCategoria.setBackground(new java.awt.Color(255, 249, 245));
+        txtCategoria.setForeground(new java.awt.Color(80, 59, 61));
+        txtCategoria.setToolTipText("Ex.: Arqueiro");
+        txtCategoria.setPreferredSize(new java.awt.Dimension(250, 40));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(80, 59, 61));
         jLabel7.setText("Subcategoria");
 
-        txtEdicao.setBackground(new java.awt.Color(255, 249, 245));
-        txtEdicao.setForeground(new java.awt.Color(80, 59, 61));
-        txtEdicao.setToolTipText("Ex.: 4ª");
-        txtEdicao.setPreferredSize(new java.awt.Dimension(270, 40));
+        txtSubCategoria.setBackground(new java.awt.Color(255, 249, 245));
+        txtSubCategoria.setForeground(new java.awt.Color(80, 59, 61));
+        txtSubCategoria.setToolTipText("Ex.: 4ª");
+        txtSubCategoria.setPreferredSize(new java.awt.Dimension(270, 40));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(80, 59, 61));
@@ -113,6 +152,7 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
         btnLimpar.setBorderPainted(false);
         btnLimpar.setIconTextGap(12);
         btnLimpar.setPreferredSize(new java.awt.Dimension(160, 40));
+        btnLimpar.addActionListener(this::btnLimparActionPerformed);
 
         btnSalvar.setBackground(new java.awt.Color(183, 123, 123));
         btnSalvar.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -121,6 +161,7 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
         btnSalvar.setBorderPainted(false);
         btnSalvar.setIconTextGap(12);
         btnSalvar.setPreferredSize(new java.awt.Dimension(160, 40));
+        btnSalvar.addActionListener(this::btnSalvarActionPerformed);
 
         btnVoltar.setBackground(new java.awt.Color(132, 123, 123));
         btnVoltar.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -161,17 +202,17 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
                                     .addGap(18, 18, 18)
                                     .addGroup(pnlCadastroLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(jLabel4)
-                                        .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addComponent(txtNomeProduto, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGroup(pnlCadastroLivrosLayout.createSequentialGroup()
                                     .addGroup(pnlCadastroLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(jLabel6)
-                                        .addComponent(txtEditora, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(txtCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGap(18, 18, 18)
                                     .addGroup(pnlCadastroLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(jLabel11)
                                         .addComponent(txtPreco, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGap(116, 116, 116)))
-                            .addComponent(txtEdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtSubCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         pnlCadastroLivrosLayout.setVerticalGroup(
@@ -192,11 +233,11 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
                             .addGroup(pnlCadastroLivrosLayout.createSequentialGroup()
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(txtNomeProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(18, 18, 18)
                         .addComponent(jLabel6)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtEditora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlCadastroLivrosLayout.createSequentialGroup()
                         .addComponent(jLabel11)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -204,7 +245,7 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(txtEdicao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtSubCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 198, Short.MAX_VALUE)
                 .addGroup(pnlCadastroLivrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -236,6 +277,69 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
         painelCafeteria.voltarListagem();
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
+        // TODO add your handling code here:
+        if (cafeEdicao == null) {
+            limparCampos();
+        } else {
+            preencherCampos();
+        }
+    }//GEN-LAST:event_btnLimparActionPerformed
+
+    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        // TODO add your handling code here:
+        String codigo = txtCodigo.getText().trim();
+        String nomeProduto = txtNomeProduto.getText().trim();
+        String categoria = txtCategoria.getText().trim();
+        String subCategoria = txtSubCategoria.getText().trim();
+        
+        double preco;
+        
+        // Conversão dos valores numéricos
+        try {
+            preco = Double.parseDouble(txtPreco.getText().trim().replace(",", "."));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Informe um preço válido!");
+            return;
+        }
+
+        // Validação dos dados
+        if (!validarCadastro(preco)) {
+            return;
+        }
+        
+        if (cafeEdicao == null) {
+            // Instanciação do produto da cafeteria
+            ProdutoCafeteria livro = new ProdutoCafeteria(
+                    codigo,
+                    nomeProduto,
+                    preco,
+                    categoria,
+                    subCategoria
+            );
+
+            // Cadastro do produto da cafeteria
+            if (!gerenciador.adicionarProduto(livro)) {
+                JOptionPane.showMessageDialog(this, "Já existe um produto cadastrado com esse código!");
+
+                txtCodigo.requestFocusInWindow();
+                return;
+            }
+            
+            JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!");
+        } else {
+            // Modo edição
+            cafeEdicao.setNome(nomeProduto);
+            cafeEdicao.setPreco(preco);
+            cafeEdicao.setCategoria(categoria);
+            cafeEdicao.setSubCategoria(subCategoria);
+
+            JOptionPane.showMessageDialog(this, "Produto atualizado com sucesso!");
+        }
+        
+        painelCafeteria.voltarListagem();
+    }//GEN-LAST:event_btnSalvarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLimpar;
@@ -249,10 +353,10 @@ public class PainelCadastroProdutoCafe extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel pnlCadastroLivros;
+    private javax.swing.JTextField txtCategoria;
     private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtEdicao;
-    private javax.swing.JTextField txtEditora;
+    private javax.swing.JTextField txtNomeProduto;
     private javax.swing.JTextField txtPreco;
-    private javax.swing.JTextField txtTitulo;
+    private javax.swing.JTextField txtSubCategoria;
     // End of variables declaration//GEN-END:variables
 }
