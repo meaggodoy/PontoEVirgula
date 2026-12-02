@@ -20,6 +20,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         
         pnlConteudo.add(new PainelInicio(), "inicio");
         pnlConteudo.add(new PainelLivros(gerenciador), "livros");
+        pnlConteudo.add(new PainelCafeteria(gerenciador), "cafe");
         
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
@@ -96,6 +97,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         btnCafe.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnCafe.setIconTextGap(12);
         btnCafe.setPreferredSize(new java.awt.Dimension(230, 40));
+        btnCafe.addActionListener(this::btnCafeActionPerformed);
 
         btnIngredientes.setBackground(new java.awt.Color(74, 36, 52));
         btnIngredientes.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -254,6 +256,12 @@ public class TelaPrincipal extends javax.swing.JFrame {
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
     }//GEN-LAST:event_btnInicioActionPerformed
+
+    private void btnCafeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCafeActionPerformed
+        // TODO add your handling code here:
+        layout.show(pnlConteudo, "cafe");
+        selecionarBotao(btnCafe);
+    }//GEN-LAST:event_btnCafeActionPerformed
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new TelaPrincipal().setVisible(true));

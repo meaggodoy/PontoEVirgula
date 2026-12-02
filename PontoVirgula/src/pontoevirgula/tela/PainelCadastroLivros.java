@@ -27,7 +27,6 @@ public class PainelCadastroLivros extends javax.swing.JPanel {
         } else {
             preencherCampos();
         }
-        
     }
     
     @SuppressWarnings("unchecked")
