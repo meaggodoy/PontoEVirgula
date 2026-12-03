@@ -1,6 +1,8 @@
 package pontoevirgula.tela;
 
 import pontoevirgula.modelo.GerenciadorProdutos;
+import pontoevirgula.modelo.GerenciadorIngredientes;
+import pontoevirgula.dados.DadosIniciais;
 
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -10,22 +12,86 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private CardLayout layout;
     private final GerenciadorProdutos gerenciador = new GerenciadorProdutos();
     
+    private final GerenciadorIngredientes gerenciadorIngredientes = new GerenciadorIngredientes();
+    private PainelCafeteria painelCafe;
+    private PainelIngredientes painelIngredientes;
+    private PainelReceitas painelReceitas;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
 
     public TelaPrincipal() {
         initComponents();
         
+        DadosIniciais.carregar(gerenciador, gerenciadorIngredientes);
+        
         layout = new CardLayout();
         pnlConteudo.setLayout(layout);
         
-        pnlConteudo.add(new PainelInicio(), "inicio");
+        pnlConteudo.add(new PainelInicio(this), "inicio");
         pnlConteudo.add(new PainelLivros(gerenciador), "livros");
-        pnlConteudo.add(new PainelCafeteria(gerenciador), "cafe");
+        painelCafe = new PainelCafeteria(gerenciador, gerenciadorIngredientes);
+        painelIngredientes = new PainelIngredientes(gerenciadorIngredientes);
+        painelReceitas = new PainelReceitas(gerenciador, gerenciadorIngredientes);
+        pnlConteudo.add(painelCafe, "cafe");
+        pnlConteudo.add(painelIngredientes, "ingredientes");
+        pnlConteudo.add(painelReceitas, "receitas");
+
+        btnIngredientes.addActionListener(e -> {
+            if (!podeSairCafe()) return;
+            painelIngredientes.atualizarTabela();
+            layout.show(pnlConteudo, "ingredientes");
+            selecionarBotao(btnIngredientes);
+        });
+        btnReceitas.addActionListener(e -> {
+            if (!podeSairCafe()) return;
+            painelReceitas.atualizarTabela();
+            layout.show(pnlConteudo, "receitas");
+            selecionarBotao(btnReceitas);
+        });
         
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
     }
     
+    public void navegarPara(String tela) {
+        if (!tela.equals("cafe") && !podeSairCafe()) {
+            return;
+        }
+
+        switch (tela) {
+            case "inicio":
+                selecionarBotao(btnInicio);
+                break;
+
+            case "livros":
+                selecionarBotao(btnLivros);
+                break;
+
+            case "cafe":
+                selecionarBotao(btnCafe);
+                break;
+
+            case "ingredientes":
+                painelIngredientes.atualizarTabela();
+                selecionarBotao(btnIngredientes);
+                break;
+
+            case "receitas":
+                painelReceitas.atualizarTabela();
+                selecionarBotao(btnReceitas);
+                break;
+
+            default:
+                return;
+        }
+
+        layout.show(pnlConteudo, tela);
+    }
+    
+    private boolean podeSairCafe() {
+        return !painelCafe.isVisible() || painelCafe.prepararSaida();
+    }
+
     private void selecionarBotao(JButton selecionado) {
         Color corNormal = Color.decode("#4A2434");
         Color corSelecionada = Color.decode("#95565D");
@@ -42,7 +108,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
     private void initComponents() {
 
         fundoPrincipal = new javax.swing.JPanel();
@@ -242,32 +308,34 @@ public class TelaPrincipal extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }// </editor-fold>                        
 
-    private void btnLivrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLivrosActionPerformed
+    private void btnLivrosActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
+        if (!podeSairCafe()) return;
         layout.show(pnlConteudo, "livros");
         selecionarBotao(btnLivros);
 
-    }//GEN-LAST:event_btnLivrosActionPerformed
+    }                                         
 
-    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
+    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
+        if (!podeSairCafe()) return;
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
-    }//GEN-LAST:event_btnInicioActionPerformed
+    }                                         
 
-    private void btnCafeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCafeActionPerformed
+    private void btnCafeActionPerformed(java.awt.event.ActionEvent evt) {                                        
         // TODO add your handling code here:
         layout.show(pnlConteudo, "cafe");
         selecionarBotao(btnCafe);
-    }//GEN-LAST:event_btnCafeActionPerformed
+    }                                       
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new TelaPrincipal().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify                     
     private javax.swing.JButton btnCafe;
     private javax.swing.JButton btnConfiguracoes;
     private javax.swing.JButton btnIngredientes;
@@ -280,5 +348,5 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel imgLogo;
     private javax.swing.JPanel pnlConteudo;
     private javax.swing.JPanel pnlLateral;
-    // End of variables declaration//GEN-END:variables
+    // End of variables declaration                   
 }

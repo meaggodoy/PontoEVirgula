@@ -7,24 +7,43 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 import pontoevirgula.modelo.GerenciadorProdutos;
+import pontoevirgula.modelo.GerenciadorIngredientes;
 import pontoevirgula.modelo.Produto;
 import pontoevirgula.modelo.ProdutoCafeteria;
 
 public class PainelCafeteria extends javax.swing.JPanel {
     
     private final GerenciadorProdutos gerenciador;
+    private final GerenciadorIngredientes gerenciadorIngredientes;
 
-    public PainelCafeteria(GerenciadorProdutos gerenciador) {
+    public PainelCafeteria(GerenciadorProdutos gerenciador, GerenciadorIngredientes gerenciadorIngredientes) {
         initComponents();
-        
         this.gerenciador = gerenciador;
+        this.gerenciadorIngredientes = gerenciadorIngredientes;
+        cmbCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Todas as Categorias", "Bebida", "Alimento"}));
+        cmbOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Ordenar por", "Código", "Nome do Produto", "Categoria", "Subcategoria"}));
         
+        EstiloCafe.personalizarTabela(tblCafe);
+        EstiloCafe.personalizarScroll(tblCafeScroll);
+        
+        jLabel2.setText("Gerencie os produtos, variações e receitas do cardápio.");
         cmbOrdenar.addActionListener(e -> buscarProdutosCafeteria());
         cmbCategoria.addActionListener(e -> buscarProdutosCafeteria());
-        
-        atualizarTabela(gerenciador.listarTodos());
+        btnVariacoes.addActionListener(e -> btnEditarActionPerformed(e));
+        buscarProdutosCafeteria();
     }
-    
+
+    public GerenciadorIngredientes getGerenciadorIngredientes() {
+        return gerenciadorIngredientes;
+    }
+
+    public boolean prepararSaida() {
+        if (pnlCafeteria.getParent() == this) return true;
+        if (!EstiloCafe.confirmar(this, "Sair do formulário sem salvar as alterações do produto?")) return false;
+        voltarListagem();
+        return true;
+    }
+
     private void atualizarTabela(ArrayList<Produto> produtos) {
         DefaultTableModel modelo = (DefaultTableModel) tblCafe.getModel();
         modelo.setRowCount(0);
@@ -34,9 +53,10 @@ public class PainelCafeteria extends javax.swing.JPanel {
                 modelo.addRow(new Object[]{
                     cafe.getCodigo(),
                     cafe.getNome(),
-                    cafe.getPreco(),
+                    EstiloCafe.moeda(cafe.getPreco()),
                     cafe.getCategoria(),
                     cafe.getSubCategoria(),
+                    cafe.getVariacoes().size(),
                 });
             }
         }
@@ -62,7 +82,10 @@ public class PainelCafeteria extends javax.swing.JPanel {
                 produtosCafeteria.sort(Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER));
                 break;
             case "Categoria":
-                produtosCafeteria.sort(Comparator.comparing(produto -> ((ProdutoCafeteria) produto).getCategoria(), String.CASE_INSENSITIVE_ORDER));
+                produtosCafeteria.sort(Comparator.comparing(p -> ((ProdutoCafeteria) p).getCategoria(), String.CASE_INSENSITIVE_ORDER));
+                break;
+            case "Subcategoria":
+                produtosCafeteria.sort(Comparator.comparing(p -> ((ProdutoCafeteria) p).getSubCategoria(), String.CASE_INSENSITIVE_ORDER));
                 break;
             default:
                 break;
@@ -77,8 +100,10 @@ public class PainelCafeteria extends javax.swing.JPanel {
             if (produto instanceof ProdutoCafeteria produtoCafeteria) {
 
                 boolean correspondeBusca =  produtoCafeteria.getCodigo().toLowerCase().contains(busca) || produtoCafeteria.getNome().toLowerCase().contains(busca);
-                boolean correspondeCategoria = categoria.equals("Todos as Categorias") || categoria.equalsIgnoreCase(produtoCafeteria.getCategoria());
 
+                String cat = produtoCafeteria.getCategoria();
+                boolean correspondeCategoria = "Todas as Categorias".equals(categoria)
+                        || categoria.equalsIgnoreCase(cat) || (categoria + "s").equalsIgnoreCase(cat);
                 if (correspondeBusca && correspondeCategoria) {
                     encontrados.add(produtoCafeteria);
                 }
@@ -91,9 +116,8 @@ public class PainelCafeteria extends javax.swing.JPanel {
     private void buscarProdutosCafeteria() {
         String busca = campoBuscaProdutoCafeteria.getText().trim();
         String ordenar = (String) cmbOrdenar.getSelectedItem();
-        String categoria = (String) cmbCategoria.getSelectedItem();
 
-        ArrayList<Produto> encontrados = filtrarProdutosCafeteria(busca, categoria);
+        ArrayList<Produto> encontrados = filtrarProdutosCafeteria(busca, (String) cmbCategoria.getSelectedItem());
 
         ordenarProdutosCafeteria(encontrados, ordenar);
 
@@ -120,7 +144,7 @@ public class PainelCafeteria extends javax.swing.JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
     private void initComponents() {
 
         pnlCafeteria = new javax.swing.JPanel();
@@ -166,7 +190,7 @@ public class PainelCafeteria extends javax.swing.JPanel {
         cmbOrdenar.setBackground(new java.awt.Color(255, 249, 245));
         cmbOrdenar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cmbOrdenar.setForeground(new java.awt.Color(80, 59, 61));
-        cmbOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ordenar por", "Código", "Nome do Produto", "Categoria" }));
+        cmbOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ordenar por", "Código", "Nome do Produto" }));
         cmbOrdenar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(179, 138, 104), 1, true));
         cmbOrdenar.setPreferredSize(new java.awt.Dimension(150, 40));
 
@@ -295,14 +319,14 @@ public class PainelCafeteria extends javax.swing.JPanel {
                 .addComponent(pnlCafeteria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
-    }// </editor-fold>//GEN-END:initComponents
+    }// </editor-fold>                        
 
-    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
         buscarProdutosCafeteria();
-    }//GEN-LAST:event_btnBuscarActionPerformed
+    }                                         
 
-    private void btnNovoProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoProdutoActionPerformed
+    private void btnNovoProdutoActionPerformed(java.awt.event.ActionEvent evt) {                                               
         // TODO add your handling code here:
         PainelCadastroProdutoCafe cadastro = new PainelCadastroProdutoCafe(gerenciador, this);
 
@@ -312,9 +336,9 @@ public class PainelCafeteria extends javax.swing.JPanel {
 
         this.revalidate();
         this.repaint();
-    }//GEN-LAST:event_btnNovoProdutoActionPerformed
+    }                                              
 
-    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
         ProdutoCafeteria produtoCafeteria = obterProdutoSelecionado();
         
@@ -330,10 +354,10 @@ public class PainelCafeteria extends javax.swing.JPanel {
         
         this.revalidate();
         this.repaint();
-    }//GEN-LAST:event_btnEditarActionPerformed
+    }                                         
 
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify                     
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnNovoProduto;
@@ -346,5 +370,5 @@ public class PainelCafeteria extends javax.swing.JPanel {
     private javax.swing.JPanel pnlCafeteria;
     private javax.swing.JTable tblCafe;
     private javax.swing.JScrollPane tblCafeScroll;
-    // End of variables declaration//GEN-END:variables
+    // End of variables declaration                   
 }

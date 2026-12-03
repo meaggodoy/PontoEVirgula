@@ -10,11 +10,21 @@ package pontoevirgula.tela;
  */
 public class PainelInicio extends javax.swing.JPanel {
 
-    /**
-     * Creates new form PainelInicio
-     */
-    public PainelInicio() {
+    private final TelaPrincipal telaPrincipal;
+    
+    public PainelInicio(TelaPrincipal telaPrincipal) {
         initComponents();
+        
+        this.telaPrincipal = telaPrincipal;
+        
+        btnLivros.addActionListener(
+            e -> telaPrincipal.navegarPara("livros"));
+
+        btnCafeteria.addActionListener(
+                e -> telaPrincipal.navegarPara("cafe"));
+
+        btnReceitas.addActionListener(
+                e -> telaPrincipal.navegarPara("receitas"));
     }
 
     /**

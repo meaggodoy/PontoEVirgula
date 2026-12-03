@@ -21,6 +21,9 @@ public class PainelLivros extends javax.swing.JPanel {
         
         this.gerenciador = gerenciador;
         
+        EstiloCafe.personalizarTabela(tblLivros);
+        EstiloCafe.personalizarScroll(tblLivrosScroll);
+        
         cmbStatus.addActionListener(e -> buscarLivros());
         cmbOrdenar.addActionListener(e -> buscarLivros());
         
@@ -236,7 +239,7 @@ public class PainelLivros extends javax.swing.JPanel {
                     livro.getCodigo(),
                     livro.getNome(),
                     livro.getAutor(),
-                    livro.getPreco(),
+                    EstiloCafe.moeda(livro.getPreco()),
                     livro.getQuantidadeEstoque(),
                     status,
                 });
