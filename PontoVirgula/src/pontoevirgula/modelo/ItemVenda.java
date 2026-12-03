@@ -6,6 +6,7 @@ public class ItemVenda {
     private final VariacaoProduto variacao;
     private int quantidade;
     private final double precoUnitario;
+    private boolean bloqueado = false;
 
     public ItemVenda(Produto produto, VariacaoProduto variacao, int quantidade) {
 
@@ -36,6 +37,10 @@ public class ItemVenda {
             throw new IllegalArgumentException("Preço inválido!");
         }
     }
+    
+    void bloquear() {
+        this.bloqueado = true;
+    }
 
     public Produto getProduto() {
         return produto;
@@ -50,8 +55,14 @@ public class ItemVenda {
     }
 
     public void setQuantidade(int quantidade) {
+        if (bloqueado) {
+            throw new IllegalStateException(
+                    "O item pertence a uma venda finalizada!");
+        }
+
         if (quantidade <= 0) {
-            throw new IllegalArgumentException("A quantidade deve ser positiva!");
+            throw new IllegalArgumentException(
+                    "A quantidade deve ser positiva!");
         }
 
         this.quantidade = quantidade;

@@ -3,6 +3,7 @@ package pontoevirgula.tela;
 import pontoevirgula.modelo.GerenciadorProdutos;
 import pontoevirgula.modelo.GerenciadorIngredientes;
 import pontoevirgula.dados.DadosIniciais;
+import pontoevirgula.modelo.GerenciadorVendas;
 
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -11,8 +12,10 @@ import javax.swing.JButton;
 public class TelaPrincipal extends javax.swing.JFrame {
     private CardLayout layout;
     private final GerenciadorProdutos gerenciador = new GerenciadorProdutos();
+    private final GerenciadorVendas gerenciadorVendas = new GerenciadorVendas();
     
     private final GerenciadorIngredientes gerenciadorIngredientes = new GerenciadorIngredientes();
+    private PainelVendas painelVendas;
     private PainelCafeteria painelCafe;
     private PainelIngredientes painelIngredientes;
     private PainelReceitas painelReceitas;
