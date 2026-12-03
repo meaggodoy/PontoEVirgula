@@ -282,7 +282,7 @@ public class PainelLivros extends javax.swing.JPanel {
         return encontrados;
     }
     
-    private void buscarLivros() {
+    public void buscarLivros() {
         String busca = campoBuscaLivro.getText().trim();
         String status = (String) cmbStatus.getSelectedItem();
         String ordenar = (String) cmbOrdenar.getSelectedItem();

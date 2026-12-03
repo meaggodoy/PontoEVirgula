@@ -19,6 +19,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private PainelCafeteria painelCafe;
     private PainelIngredientes painelIngredientes;
     private PainelReceitas painelReceitas;
+    private PainelLivros painelLivros;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
 
@@ -31,13 +32,16 @@ public class TelaPrincipal extends javax.swing.JFrame {
         pnlConteudo.setLayout(layout);
         
         pnlConteudo.add(new PainelInicio(this), "inicio");
-        pnlConteudo.add(new PainelLivros(gerenciador), "livros");
+        painelLivros = new PainelLivros(gerenciador);
+        pnlConteudo.add(painelLivros, "livros");
         painelCafe = new PainelCafeteria(gerenciador, gerenciadorIngredientes);
         painelIngredientes = new PainelIngredientes(gerenciadorIngredientes);
         painelReceitas = new PainelReceitas(gerenciador, gerenciadorIngredientes);
         pnlConteudo.add(painelCafe, "cafe");
         pnlConteudo.add(painelIngredientes, "ingredientes");
         pnlConteudo.add(painelReceitas, "receitas");
+        painelVendas = new PainelVendas(gerenciador, gerenciadorVendas);
+        pnlConteudo.add(painelVendas, "vendas");
 
         btnIngredientes.addActionListener(e -> {
             if (!podeSairCafe()) return;
@@ -51,6 +55,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
             layout.show(pnlConteudo, "receitas");
             selecionarBotao(btnReceitas);
         });
+        
+        btnVendas.addActionListener(this::btnVendasActionPerformed);
         
         layout.show(pnlConteudo, "inicio");
         selecionarBotao(btnInicio);
@@ -67,6 +73,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
                 break;
 
             case "livros":
+                painelLivros.buscarLivros();
                 selecionarBotao(btnLivros);
                 break;
 
@@ -82,6 +89,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
             case "receitas":
                 painelReceitas.atualizarTabela();
                 selecionarBotao(btnReceitas);
+                break;
+                
+            case "vendas":
+                selecionarBotao(btnVendas);
                 break;
 
             default:
@@ -315,9 +326,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
     private void btnLivrosActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
-        if (!podeSairCafe()) return;
-        layout.show(pnlConteudo, "livros");
-        selecionarBotao(btnLivros);
+        navegarPara("livros");
 
     }                                         
 
@@ -336,6 +345,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new TelaPrincipal().setVisible(true));
+    }
+    
+    private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {
+        navegarPara("vendas");
     }
 
     // Variables declaration - do not modify                     
